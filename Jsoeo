@@ -1,0 +1,90 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Botak Hub | V44",
+   LoadingTitle = "Loading Botak Hubs...",
+   LoadingSubtitle = "by botak bocil",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "BotakHubs",
+      FileName = "V44_Config"
+   },
+   KeySystem = false
+})
+
+-- Variables
+local InfJumpEnabled = false
+
+-- Tabs
+local MainTab = Window:CreateTab("Claim Items", 4483362458)
+local UtilsTab = Window:CreateTab("Movement", 4483345998)
+local SettingsTab = Window:CreateTab("Misc/Settings", 4483362458)
+
+--- Item Claims ---
+
+local function claim(type, name)
+    game:GetService("ReplicatedStorage"):WaitForChild("RemoteEvents"):WaitForChild("mapManagerRemote"):FireServer(type, name)
+end
+
+MainTab:CreateSection("Tools")
+
+MainTab:CreateButton({Name = "Claw Slaps", Callback = function() claim("claimTool", "Claw Slap") end})
+MainTab:CreateButton({Name = "Gold Carpet", Callback = function() claim("claimTool", "Gold Carpet") end})
+MainTab:CreateButton({Name = "Classic Timebomb", Callback = function() claim("claimTool", "Classic Timebomb") end})
+MainTab:CreateButton({Name = "Squid Slaps", Callback = function() claim("claimTool", "Squid Game Slap") end})
+MainTab:CreateButton({Name = "Clock Slaps", Callback = function() claim("claimTool", "Clock Slap") end})
+
+MainTab:CreateSection("Currency")
+
+MainTab:CreateButton({Name = "8k Coins (1 Min)", Callback = function() claim("claimCoins", "8kCoinsGiver") end})
+MainTab:CreateButton({Name = "2k Coins (1 Min)", Callback = function() claim("claimCoins", "2kCoinsGiver") end})
+
+--- Movement ---
+
+UtilsTab:CreateButton({
+   Name = "Fly Script (VFly)",
+   Callback = function()
+      loadstring(game:HttpGet("https://raw.githubusercontent.com/Sumpre/Scripts/refs/heads/main/vfly.lua"))()
+   end,
+})
+
+UtilsTab:CreateToggle({
+   Name = "Infinite Jump",
+   CurrentValue = false,
+   Flag = "InfJump",
+   Callback = function(Value)
+      InfJumpEnabled = Value
+   end,
+})
+
+--- Misc ---
+
+SettingsTab:CreateButton({
+   Name = "Rejoin Server",
+   Callback = function()
+      game:GetService("TeleportService"):Teleport(game.PlaceId, game:GetService("Players").LocalPlayer)
+   end,
+})
+
+-- [Logical Scripts] --
+
+-- Infinite Jump Logic
+game:GetService("UserInputService").JumpRequest:Connect(function()
+   if InfJumpEnabled then
+      game:GetService("Players").LocalPlayer.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
+   end
+end)
+
+-- Auto Rejoin on Kick Logic
+game:GetService("CoreGui").RobloxPromptGui.promptOverlay.ChildAdded:Connect(function(child)
+    if child.Name == 'ErrorPrompt' and child:FindFirstChild('MessageArea') and child.MessageArea:FindFirstChild('ErrorFrame') then
+        game:GetService("TeleportService"):Teleport(game.PlaceId, game:GetService("Players").LocalPlayer)
+    end
+end)
+
+Rayfield:Notify({
+   Title = "Botak Hub V44",
+   Content = "Source Hidden. Loader Active.",
+   Duration = 5,
+   Image = 4483345998,
+})
